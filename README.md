@@ -170,7 +170,7 @@ Never commit `.env`.
 
 ## Deploy the web app (Vercel)
 
-The frontend and backend deploy together from `app/` (see `app/vercel.json`). Set `XEPA_SESSION_SECRET` to a long random value in the project settings, then run `vercel deploy --prod` from `app/`.
+The frontend and backend deploy together from `app/` (see `app/vercel.json`). In the Vercel project settings, set Root Directory to `app` and `XEPA_SESSION_SECRET` to a long random value. With the GitHub repo connected, each push to `main` deploys automatically. To deploy by hand, run `vercel deploy --prod` from the repository root.
 
 ## Limitations
 
