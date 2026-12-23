@@ -13,7 +13,7 @@ A consortium financial-integrity platform for banks and regulators. It has two p
 
 - **Live app:** https://xepa-web3.vercel.app
 - **Demo video:** https://youtu.be/J2hXN_FJO2k
-- **Abstract:** [docs/ABSTRACT.md](docs/ABSTRACT.md)
+- **Abstract:** [docs/XEPA_Abstract.pdf](docs/XEPA_Abstract.pdf)
 - **Contracts:** [live on Sepolia](#live-on-ethereum-sepolia)
 
 ## Try the live app
@@ -89,7 +89,7 @@ contracts/   Hardhat project: Solidity contracts, tests, deploy/seed/smoke scrip
 app/
   backend/   FastAPI: auth, cases, transactions, audit, workflow, status transitions
   frontend/  React + Vite: role-based screens and on-chain panels
-docs/        ABSTRACT.md, PRODUCT_FLOW.md, DEMO_STORYLINE.md
+docs/        XEPA_Abstract.pdf, PRODUCT_FLOW.md, DEMO_STORYLINE.md
 ```
 
 ## Quick start (reads the live Sepolia contracts)
