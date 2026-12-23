@@ -20,7 +20,7 @@ XEPA puts that trail on a shared ledger, so no single party can change it, and n
 
 1. Start the local chain: `npx hardhat node`
 2. Deploy and seed: `npx hardhat run scripts/deploy.js --network localhost`, then `npx hardhat run scripts/seed.js --network localhost`
-3. Copy the new `deployments.json` and ABIs into the XEPA frontend (`src/chain/`)
+3. Nothing to copy: `deploy.js` updates the frontend (`app/frontend/src/chain/`) for you
 4. Start the XEPA backend and frontend as usual
 5. In the wallet, import the five Hardhat accounts: governance, Bank A, Bank B, Bank C, AI Signer. Keep each on a separate browser profile, or switch accounts between scenes.
 6. Use a **fresh** account ID for the mule scene (`ACC-88125`), so the threshold flow runs live. The seeded `ACC-88121` is already confirmed and is only for the dashboard panel.

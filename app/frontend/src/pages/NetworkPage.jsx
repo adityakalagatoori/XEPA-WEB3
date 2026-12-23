@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Layout from "../components/Layout";
 import ChainWallet from "../chain/ChainWallet";
-import { keccakText, MULE_STATUS, readContract, writeContract } from "../chain/client";
+import { keccakText, MULE_STATUS, readContract, readEvents, writeContract } from "../chain/client";
 import { useWallet } from "../chain/useWallet";
 import { DEMO_ACCOUNT } from "../chain/OnChainPanel";
 import { ethers } from "ethers";
@@ -9,7 +9,7 @@ import { ethers } from "ethers";
 // Lists every account the consortium has reported, from on-chain events. Only salted hashes are shown.
 async function loadSharedAlerts() {
   const mule = readContract("MuleAlertNetwork");
-  const logs = await mule.queryFilter(mule.filters.AccountReported(), 0, "latest");
+  const logs = await readEvents(mule, mule.filters.AccountReported());
   const hashes = [...new Set(logs.map((l) => l.args.accountHash))];
   return Promise.all(hashes.map(async (h) => {
     const a = await mule.accounts(h);
@@ -29,6 +29,7 @@ export default function NetworkPage() {
   const [message, setMessage] = useState(null);
   const [myStake, setMyStake] = useState(null);
   const [alerts, setAlerts] = useState([]);
+  const [alertsNote, setAlertsNote] = useState("Loading shared alerts…");
   const [isMember, setIsMember] = useState(false);
 
   const accountHash = keccakText(`${salt}::${accountId.trim()}`);
@@ -45,7 +46,11 @@ export default function NetworkPage() {
   }
 
   useEffect(() => { refresh().catch(() => setMessage({ ok: false, text: "Chain not reachable." })); }, [accountHash, wallet]);
-  useEffect(() => { loadSharedAlerts().then(setAlerts).catch(() => setAlerts([])); }, []);
+  useEffect(() => { 
+    loadSharedAlerts()
+      .then((rows) => { setAlerts(rows); setAlertsNote("No alerts shared yet."); })
+      .catch(() => setAlertsNote("Could not read shared alerts from the chain."));
+  }, []);
 
   async function send(label, fn) {
     if (!wallet) return setMessage({ ok: false, text: "Connect a wallet first." });
@@ -76,7 +81,7 @@ export default function NetworkPage() {
                 <td>{a.status}</td>
                 <td>{a.count}</td>
               </tr>
-            )) : <tr><td colSpan="3" className="muted">No alerts shared yet.</td></tr>}
+            )) : <tr><td colSpan="3" className="muted">{alertsNote}</td></tr>}
           </tbody>
         </table>
       </section>

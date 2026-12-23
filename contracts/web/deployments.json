@@ -2,6 +2,7 @@
   "network": "sepolia",
   "chainId": 11155111,
   "deployer": "0x9881832262A543DABEC26042aF0Ff028fe8e552B",
+  "deployBlock": 12395793,
   "addresses": {
     "AuditLedger": "0x110FfB1E2bd9911A3de0F459eEe9b5f3F97aFBdf",
     "DecisionProvenance": "0x6c93eA4DFFe42F4A2bCB639A8F66746ab3327aa4",

@@ -56,7 +56,7 @@ export default function AccountDetail({
       </div>
       <div className="button-stack">
         <button className="primary-button" onClick={onNarrative} disabled={narrativeLoading}>
-          {narrativeLoading ? "Generating..." : "Generate Claude Report"}
+          {narrativeLoading ? "Generating..." : "Generate report"}
         </button>
         <button className="secondary-button" onClick={onAudit}>
           View Audit Trail
@@ -78,7 +78,7 @@ export default function AccountDetail({
         <div className="narrative-box">
           <div className="section-title">Case Report</div>
           <div className="report-source">
-            Source: {narrativeSource === "claude" ? "Claude" : "Local fallback"}
+            Source: {narrativeSource === "claude" ? "AI model" : "Built-in template"}
           </div>
           <p>{narrative}</p>
         </div>

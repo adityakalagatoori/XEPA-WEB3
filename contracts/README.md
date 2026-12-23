@@ -16,7 +16,7 @@ No customer data goes on-chain. Only hashes, and governance-controlled membershi
 ```bash
 npm install
 cp .env.example .env      # fill in SEPOLIA_RPC_URL and a testnet-only key
-npx hardhat test          # 22 tests
+npx hardhat test          # 24 tests
 npx hardhat run scripts/deploy.js --network sepolia
 ```
 

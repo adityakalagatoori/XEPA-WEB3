@@ -51,18 +51,18 @@ export default function Layout({ title, subtitle, children }) {
           <button className="alert-chip" title="Active alerts">
             🔔 3
           </button>
-          <span className="pill">{user?.role || "analyst"}</span>
+          <span className="pill">{user?.role || "public"}</span>
           <button
             className="ghost-button"
             onClick={() => { logout(); navigate("/"); }}
           >
-            Logout
+            {user ? "Logout" : "Sign in"}
           </button>
         </div>
       </header>
 
       <nav className="app-nav">
-        {NAV_BY_ROLE[user?.role || "analyst"].map((item) => (
+        {(NAV_BY_ROLE[user?.role] || []).map((item) => (
           <NavLink key={item.to} to={item.to}>{item.label}</NavLink>
         ))}
       </nav>

@@ -13,7 +13,7 @@ async function main() {
   const modelHash = ethers.keccak256(ethers.toUtf8Bytes("sachet-v1"));
   const model = await dp.models(modelHash);
   if (!model.registered) {
-    await (await dp.registerModel(modelHash, "sachet-v1 (LightGBM stack)")).wait();
+    await (await dp.registerModel(modelHash, "sachet-v1 (rule-based scoring)")).wait();
     console.log("registered model sachet-v1");
   } else {
     console.log("model sachet-v1 already registered");

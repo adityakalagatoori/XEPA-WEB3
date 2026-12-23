@@ -356,7 +356,7 @@ Cryptographic Audit Ledger
 <img width="1861" height="378" alt="image" src="https://github.com/user-attachments/assets/3874a076-a41f-4a7b-92f2-5b99f20dd1eb" />
 ## LOW-RISK ACCOUNT DETECTION INTERFACE WITH INTERACTIVE NODE ANALYSIS
 <img width="1916" height="1003" alt="image" src="https://github.com/user-attachments/assets/9daf5204-b3d6-44f7-82f9-22901cfbe100" />
-## REAL-TIME CLAUDE AI REPORT FOR ANALYST [ HAS A FALLBACK , 3 LINE HARDCODED REPORT ASWELL ]
+## AI CASE REPORT FOR ANALYST [ USES A BUILT-IN TEMPLATE WHEN NO API KEY IS SET ]
 <img width="299" height="914" alt="image" src="https://github.com/user-attachments/assets/fc8958e1-9063-417d-9d8b-f14777a60717" />
 ## HIGH-RISK ACCOUNT DETECTION INTERFACE WITH INTERACTIVE NODE ANALYSIS
 <img width="1915" height="1001" alt="image" src="https://github.com/user-attachments/assets/2974a92d-aa86-4ffd-bcae-7282a9e462a5" />

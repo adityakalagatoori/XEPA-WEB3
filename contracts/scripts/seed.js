@@ -21,7 +21,7 @@ async function main() {
 
   const dp = await attach("DecisionProvenance", gov);
   await (await dp.setSigner(aiSigner.address, true)).wait();
-  await (await dp.registerModel(h("sachet-v1"), "sachet-v1 (LightGBM stack)")).wait();
+  await (await dp.registerModel(h("sachet-v1"), "sachet-v1 (rule-based scoring)")).wait();
 
   const sr = await attach("SchemeRegistry", gov);
   await (await sr.publishVersion(h("PM-KISAN"), h("income < 2L; land <= 2 ha"), h("gazette-2026.pdf"))).wait();

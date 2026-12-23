@@ -4,6 +4,7 @@ const hre = require("hardhat");
 
 require("dotenv").config();
 const WEB = path.join(__dirname, "..", "web");
+const APP_CHAIN = path.join(__dirname, "..", "..", "app", "frontend", "src", "chain");
 const CONTRACTS = ["AuditLedger", "DecisionProvenance", "SchemeRegistry", "MuleAlertNetwork"];
 
 async function main() {
@@ -12,6 +13,7 @@ async function main() {
   const { chainId } = await hre.ethers.provider.getNetwork();
   console.log("Network:", network, "| chainId:", chainId.toString(), "| deployer:", deployer.address);
 
+  const deployBlock = await hre.ethers.provider.getBlockNumber();
   const addresses = {};
   addresses.AuditLedger = await deploy("AuditLedger", []);
   addresses.DecisionProvenance = await deploy("DecisionProvenance", []);
@@ -26,15 +28,19 @@ async function main() {
     hre.ethers.parseEther("0.005"),
   ]);
 
-  fs.writeFileSync(
-    path.join(WEB, "deployments.json"),
-    JSON.stringify({ network, chainId: Number(chainId), deployer: deployer.address, addresses }, null, 2)
-  );
+  // Write to web/ and, when the app is checked out next to this folder, straight into the frontend too.
+  const targets = [WEB, APP_CHAIN].filter((dir) => fs.existsSync(dir));
+  const deployment = { network, chainId: Number(chainId), deployer: deployer.address, deployBlock, addresses };
+  for (const dir of targets) {
+    fs.writeFileSync(path.join(dir, "deployments.json"), JSON.stringify(deployment, null, 2) + "\n");
+  }
   for (const name of CONTRACTS) {
     const artifact = require(`../artifacts/contracts/${name}.sol/${name}.json`);
-    fs.writeFileSync(path.join(WEB, "abi", `${name}.json`), JSON.stringify(artifact.abi, null, 2));
+    for (const dir of targets) {
+      fs.writeFileSync(path.join(dir, "abi", `${name}.json`), JSON.stringify(artifact.abi, null, 2));
+    }
   }
-  console.log("Wrote web/deployments.json and web/abi/*.json");
+  console.log("Wrote deployments.json and abi/*.json to:", targets.map((t) => path.relative(process.cwd(), t)).join(", "));
 }
 
 async function deploy(name, args) {
