@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routers import alerts, audit, auth, cases, transactions
+from app.routers import alerts, audit, auth, cases, chain, transactions
 from app.routers import prediction, workflow   # NEW — predictive engine + workflow
 
 
@@ -33,6 +33,7 @@ def create_app() -> FastAPI:
     app.include_router(transactions.router, prefix="/api")
     app.include_router(alerts.router,       prefix="/api")
     app.include_router(audit.router,        prefix="/api")
+    app.include_router(chain.router,        prefix="/api")
 
     # New routers — predictive engine + workflow
     app.include_router(prediction.router,   prefix="/api")

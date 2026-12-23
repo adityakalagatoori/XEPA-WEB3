@@ -21,7 +21,6 @@ class DataStore:
         self.transactions = score_transactions(base_accounts, base_transactions)
         self.accounts = score_accounts(base_accounts, self.transactions)
         self.alerts = [Alert(**item) for item in raw["alerts"]]
-        self.tokens: dict[str, User] = {}
         self.audit_blocks = self._seed_audit_blocks()
 
     def _seed_audit_blocks(self) -> dict[str, list[AuditBlock]]:

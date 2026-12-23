@@ -9,6 +9,19 @@ A consortium financial-integrity platform for banks and regulators. It has two p
 - **XEPA app** (`app/`): the analyst, supervisor and bank workflow for money-laundering and mule-account cases.
 - **On-chain layer** (`contracts/`): four Solidity contracts on Ethereum that make case records tamper-evident, let banks share flags without sharing customer data, record AI scores with their model, and publish scheme rules that can be checked.
 
+## Links
+
+- **Live app:** https://xepa-web3.vercel.app
+- **Demo video:** https://youtu.be/J2hXN_FJO2k
+- **Abstract:** [docs/ABSTRACT.md](docs/ABSTRACT.md)
+- **Contracts:** [live on Sepolia](#live-on-ethereum-sepolia)
+
+## Try the live app
+
+Open https://xepa-web3.vercel.app and sign in as `analyst@xepa.local`, `supervisor@xepa.local` or `bank@xepa.local`. No password or wallet is needed to look around, and shared alerts and signed decisions are read from Sepolia.
+
+The hosted version has two limits: case changes are temporary and can reset at any time, and "Record risk score on-chain" is off because the signing key is not hosted. Use the [local chain](#full-demo-on-a-local-chain-try-every-action) to try every action.
+
 ## Demo video (3:51)
 
 [![Watch the XEPA demo video](docs/screenshots/video-thumbnail.jpg)](https://youtu.be/J2hXN_FJO2k)
@@ -76,7 +89,7 @@ contracts/   Hardhat project: Solidity contracts, tests, deploy/seed/smoke scrip
 app/
   backend/   FastAPI: auth, cases, transactions, audit, workflow, status transitions
   frontend/  React + Vite: role-based screens and on-chain panels
-docs/        PRODUCT_FLOW.md, DEMO_STORYLINE.md
+docs/        ABSTRACT.md, PRODUCT_FLOW.md, DEMO_STORYLINE.md
 ```
 
 ## Quick start (reads the live Sepolia contracts)
@@ -101,7 +114,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 Open http://127.0.0.1:5173 and sign in as `analyst@xepa.local`, `supervisor@xepa.local` or `bank@xepa.local`. No password is needed. The public checker is at http://127.0.0.1:5173/check. No scheme rules are published on Sepolia yet, so use the local chain below to try claims.
 
-Keep port 5173: the backend only accepts requests from that address.
+Keep port 5173: the local backend only accepts requests from that address.
 
 ## Full demo on a local chain (try every action)
 
@@ -154,6 +167,10 @@ To go back to Sepolia: `git checkout contracts/web app/frontend/src/chain`
 4. Run `npx hardhat run scripts/setup-sepolia.js --network sepolia` to register the scoring model and authorize the signer.
 
 Never commit `.env`.
+
+## Deploy the web app (Vercel)
+
+The frontend and backend deploy together from `app/` (see `app/vercel.json`). Set `XEPA_SESSION_SECRET` to a long random value in the project settings, then run `vercel deploy --prod` from `app/`.
 
 ## Limitations
 

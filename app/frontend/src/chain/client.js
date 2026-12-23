@@ -1,4 +1,5 @@
 import { ethers } from "ethers";
+import { API_BASE_URL } from "../api/client";
 import deployments from "./deployments.json";
 import AuditLedgerAbi from "./abi/AuditLedger.json";
 import DecisionProvenanceAbi from "./abi/DecisionProvenance.json";
@@ -16,7 +17,43 @@ const ABIS = {
 export const defaultRpcUrl = (chainId) =>
   chainId === 11155111 ? "https://ethereum-sepolia-rpc.publicnode.com" : "http://127.0.0.1:8545";
 
-const RPC_URL = import.meta.env.VITE_CHAIN_RPC_URL || defaultRpcUrl(deployments.chainId);
+// Some networks block public RPC hosts, so Sepolia reads fall back to our own read-only relay, then other nodes.
+const RPC_URLS = import.meta.env.VITE_CHAIN_RPC_URL
+  ? [import.meta.env.VITE_CHAIN_RPC_URL]
+  : deployments.chainId === 11155111
+    ? [defaultRpcUrl(11155111), `${API_BASE_URL}/api/chain/rpc`, "https://rpc.sepolia.ethpandaops.io", "https://sepolia.drpc.org"]
+    : [defaultRpcUrl(deployments.chainId)];
+
+// Tries each node in turn and keeps using the one that last answered.
+let preferred = 0;
+async function fetchWithFailover(req) {
+  let lastError;
+  const start = preferred;
+  for (let i = 0; i < RPC_URLS.length; i += 1) {
+    const index = (start + i) % RPC_URLS.length;
+    try {
+      const res = await fetch(RPC_URLS[index], {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: req.body,
+        signal: AbortSignal.timeout(10000),
+      });
+      const body = new Uint8Array(await res.arrayBuffer());
+      if (!res.ok) throw new Error(`RPC node answered ${res.status}`);
+      preferred = index;
+      return { statusCode: res.status, statusMessage: res.statusText, headers: {}, body };
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError;
+}
+
+function createReadProvider() {
+  const request = new ethers.FetchRequest(new URL(RPC_URLS[0], globalThis.location?.href ?? "http://127.0.0.1").href);
+  request.getUrlFunc = fetchWithFailover;
+  return new ethers.JsonRpcProvider(request, deployments.chainId, { staticNetwork: true });
+}
 
 export const chainInfo = {
   network: deployments.network,
@@ -29,7 +66,7 @@ export const MULE_STATUS = ["None", "Flagged", "Confirmed", "Appealed", "Cleared
 export const keccakText = (text) => ethers.keccak256(ethers.toUtf8Bytes(text));
 
 // Read-only provider: dashboards work without a wallet.
-const readProvider = new ethers.JsonRpcProvider(RPC_URL);
+const readProvider = createReadProvider();
 
 export function readContract(name) {
   return new ethers.Contract(deployments.addresses[name], ABIS[name], readProvider);

@@ -1,8 +1,7 @@
-import secrets
-
 from fastapi import APIRouter, HTTPException
 
 from app.core.data_store import store
+from app.core.session import issue_token
 from app.schemas import LoginRequest
 
 
@@ -15,7 +14,6 @@ def login(payload: LoginRequest) -> dict:
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
 
-    token = secrets.token_urlsafe(24)
-    store.tokens[token] = user
+    token = issue_token(user.email)
     return {"token": token, "user": user.model_dump()}
 

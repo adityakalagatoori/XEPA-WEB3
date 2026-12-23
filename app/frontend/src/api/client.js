@@ -1,4 +1,5 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+// Dev talks to the local backend. A production build uses the same origin, where /api is served.
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? "http://127.0.0.1:8000" : "");
 
 async function request(path, options = {}) {
   const { headers: optionHeaders = {}, ...restOptions } = options;

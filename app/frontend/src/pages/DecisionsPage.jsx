@@ -4,7 +4,7 @@ import { readContract } from "../chain/client";
 
 // Read-only view of signed risk decisions. Records are written by the risk-scoring service.
 export default function DecisionsPage() {
-  const [recent, setRecent] = useState([]);
+  const [recent, setRecent] = useState(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -38,12 +38,12 @@ export default function DecisionsPage() {
         <table className="chain-table">
           <thead><tr><th>#</th><th>Model</th><th>Signed by</th><th>Time (UTC)</th></tr></thead>
           <tbody>
-            {recent.length ? recent.map((d) => (
+            {recent?.length ? recent.map((d) => (
               <tr key={d.id}>
                 <td>{d.id}</td><td>{d.model}</td><td><code>{d.signer.slice(0, 12)}…</code></td>
                 <td>{new Date(d.ts * 1000).toISOString().replace("T", " ").slice(0, 19)}</td>
               </tr>
-            )) : <tr><td colSpan="4" className="muted">No decisions recorded yet.</td></tr>}
+            )) : <tr><td colSpan="4" className="muted">{error ? "Decisions could not be loaded." : recent ? "No decisions recorded yet." : "Loading from the chain…"}</td></tr>}
           </tbody>
         </table>
       </section>
