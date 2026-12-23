@@ -1,6 +1,6 @@
 # XEPA On-Chain: Consortium Financial-Integrity Ledger
 
-Four Solidity contracts on Ethereum (Sepolia testnet), built on the XEPA AML prototype's audit ledger.
+Four Solidity contracts on Ethereum (Sepolia testnet).
 
 | Contract | What it does | Source project |
 |---|---|---|
