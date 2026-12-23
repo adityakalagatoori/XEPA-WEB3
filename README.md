@@ -9,6 +9,12 @@ A consortium financial-integrity platform for banks and regulators. It has two p
 - **XEPA app** (`app/`): the analyst, supervisor and bank workflow for money-laundering and mule-account cases.
 - **On-chain layer** (`contracts/`): four Solidity contracts on Ethereum that make case records tamper-evident, let banks share flags without sharing customer data, record AI scores with their model, and publish scheme rules that can be checked.
 
+## Demo video (3:51)
+
+[![Watch the XEPA demo video](docs/screenshots/video-thumbnail.jpg)](https://youtu.be/J2hXN_FJO2k)
+
+Watch on YouTube: https://youtu.be/J2hXN_FJO2k
+
 ## Live on Ethereum Sepolia
 
 | Contract | Address |
