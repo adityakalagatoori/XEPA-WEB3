@@ -1,0 +1,12 @@
+node_modules/
+dist/
+artifacts/
+cache/
+coverage/
+typechain-types/
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log

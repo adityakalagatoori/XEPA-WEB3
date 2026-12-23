@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XEPA On-Chain: Financial Integrity Ledger</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="ethers.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <div>
+    <h1>XEPA On-Chain</h1>
+    <p class="sub">Consortium financial-integrity ledger · Ethereum testnet</p>
+  </div>
+  <div class="wallet">
+    <button id="connect">Connect wallet</button>
+    <div id="walletInfo" class="muted">Not connected</div>
+  </div>
+</header>
+
+<nav>
+  <button class="tab active" data-tab="audit">Audit ledger</button>
+  <button class="tab" data-tab="mule">Mule alerts</button>
+  <button class="tab" data-tab="decisions">AI decisions</button>
+  <button class="tab" data-tab="schemes">Scheme registry</button>
+  <button class="tab" data-tab="roles">Roles & contracts</button>
+</nav>
+
+<main>
+  <!-- AUDIT -->
+  <section id="tab-audit" class="panel active">
+    <h2>Case audit ledger</h2>
+    <p class="muted">Each event is hashed and linked to the previous one. Event details stay off-chain; only the hash is stored.</p>
+    <div class="row">
+      <label>Case ID <input id="caseId" value="CASE-2026-001" /></label>
+      <button id="loadCase">Load case</button>
+    </div>
+    <div class="row">
+      <label>Event type <input id="eventType" value="SAR_DRAFTED" /></label>
+      <label class="grow">Event details (hashed on-chain, not stored) <input id="eventData" placeholder="e.g. analyst note text" /></label>
+      <button id="appendEvent" class="primary">Append event</button>
+    </div>
+    <div class="row">
+      <button id="verifyCase">Verify chain</button>
+      <span id="verifyResult" class="badge"></span>
+    </div>
+    <table id="blocksTable"><thead><tr><th>#</th><th>Event</th><th>Event hash</th><th>Block hash</th><th>Investigator</th><th>Time (UTC)</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <!-- MULE -->
+  <section id="tab-mule" class="panel">
+    <h2>Mule-alert consortium</h2>
+    <p class="muted">Banks report accounts by salted hash. Two independent banks confirm an account. Wrong reports are slashed on appeal.</p>
+    <div class="row">
+      <label>Account ID (private, never sent on-chain) <input id="accountId" value="ACC-88121" /></label>
+      <label>Bank salt (keep private) <input id="salt" value="salt-2026" /></label>
+    </div>
+    <p class="muted small">Account hash: <code id="accountHash">-</code></p>
+    <div class="row">
+      <button id="checkAccount">Check status</button>
+      <span id="accountStatus" class="badge"></span>
+    </div>
+    <div id="reportList" class="muted small"></div>
+
+    <h3>Report this account (member banks)</h3>
+    <div class="row">
+      <label>Evidence description <input id="evidenceText" value="Fan-in of 40 transfers within 6 hours" /></label>
+      <label>Model version <input id="modelText" value="sachet-v1" /></label>
+      <button id="reportAccount" class="primary">Report</button>
+    </div>
+    <div class="row">
+      <button id="fileAppeal">File appeal</button>
+      <button id="resolveUphold">Governance: uphold</button>
+      <button id="resolveReject" class="danger">Governance: reject & slash</button>
+    </div>
+
+    <h3>Membership & stake (member banks)</h3>
+    <div class="row">
+      <label>Stake amount (ETH) <input id="stakeAmt" value="0.05" /></label>
+      <button id="stake">Stake</button>
+      <label>New member address (governance) <input id="newMember" placeholder="0x..." /></label>
+      <button id="addMember">Add member</button>
+    </div>
+  </section>
+
+  <!-- DECISIONS -->
+  <section id="tab-decisions" class="panel">
+    <h2>AI decision provenance</h2>
+    <p class="muted">A decision is recorded only if its model is registered and the signature comes from an authorized AI signer wallet.</p>
+    <div class="row">
+      <label>Input description <input id="decInput" value="txn-batch-7" /></label>
+      <label>Output <input id="decOutput" value="score=0.91" /></label>
+      <label>Model version <input id="decModel" value="sachet-v1" /></label>
+      <button id="recordDecision" class="primary">Sign & record</button>
+    </div>
+    <div class="row">
+      <label>Decision ID <input id="decId" value="0" /></label>
+      <button id="loadDecision">Load decision</button>
+      <span class="muted">Total recorded: <span id="decCount">-</span></span>
+    </div>
+    <div id="decisionView" class="card"></div>
+    <h3>Register a model (owner)</h3>
+    <div class="row">
+      <label>Model version <input id="regModel" placeholder="e.g. sachet-v2" /></label>
+      <label>Description <input id="regModelDesc" placeholder="LightGBM + PU ensemble" /></label>
+      <button id="registerModel">Register</button>
+    </div>
+  </section>
+
+  <!-- SCHEMES -->
+  <section id="tab-schemes" class="panel">
+    <h2>Government scheme registry</h2>
+    <p class="muted">Clause text and source documents are hashed. Anyone can check a claim against the clause version it was made under.</p>
+    <div class="row">
+      <label>Scheme name <input id="schemeName" value="PM-KISAN" /></label>
+      <button id="loadScheme">Load latest version</button>
+      <span id="schemeInfo" class="badge"></span>
+    </div>
+    <h3>Publish a new version (authority)</h3>
+    <div class="row">
+      <label class="grow">Clause text <input id="clauseText" value="income < 2L; land <= 2 ha" /></label>
+      <label>Source document <input id="sourceDoc" value="gazette-2026.pdf" /></label>
+      <button id="publishVersion" class="primary">Publish</button>
+    </div>
+    <h3>Check an eligibility claim</h3>
+    <div class="row">
+      <label class="grow">Applicant profile (hashed, not sent) <input id="profile" value="annual income 1.5L, land 1.2 ha" /></label>
+      <label>Result <select id="claimResult"><option value="true">Eligible</option><option value="false">Not eligible</option></select></label>
+      <button id="verifyClaim">Verify against latest version</button>
+      <span id="claimResultView" class="badge"></span>
+    </div>
+    <h3>Flag a scam message (authority)</h3>
+    <div class="row">
+      <label class="grow">Message text <input id="scamText" value="Apply now for PM-KISAN at bit.ly/x" /></label>
+      <button id="flagScam">Flag</button>
+      <span id="scamResult" class="badge"></span>
+    </div>
+  </section>
+
+  <!-- ROLES -->
+  <section id="tab-roles" class="panel">
+    <h2>Roles & contracts</h2>
+    <div id="rolesView" class="card muted">Connect a wallet to see your roles.</div>
+    <div id="addressesView" class="card small"></div>
+  </section>
+
+  <div id="toast" class="toast"></div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

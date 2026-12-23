@@ -1,0 +1,97 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   XEPA · OBSIDIAN FLUX — design tokens
+   Single source of truth for colour, radius, shadow, glow, border, motion.
+   Contrast (WCAG 2.x, measured): Primary text 13.4:1 on Glass Surface,
+   Secondary 7.4:1 on Glass Surface. Muted #718794 measures 3.98:1 on Glass
+   Surface, so it is NOT used for text on panels; Secondary is used instead.
+   Muted is kept for non-text decoration only (ticks, dividers, icons).
+   ════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: dark;
+
+  /* ── Surfaces (darkness ramp) ─────────────────────────────────────────── */
+  --void-black:        #06090E;
+  --obsidian-navy:     #0A111B;
+  --deep-ocean:        #101D2A;
+  --glass-surface:     #172936;
+  --elevated-surface:  #223B48;
+
+  /* Semantic surface aliases used by components */
+  --bg:        var(--void-black);
+  --panel:     rgba(16, 29, 42, 0.62);      /* glass panel over background */
+  --panel-2:   rgba(23, 41, 54, 0.6);       /* inset / nested surface */
+  --panel-3:   var(--elevated-surface);
+
+  /* ── Accent family ───────────────────────────────────────────────────── */
+  --electric-cyan:   #35DDEB;
+  --liquid-teal:     #13C6B0;
+  --emerald-pulse:   #54E69A;
+  --accent:          var(--electric-cyan);
+  --accent-strong:   #7CEEF8;
+  --accent-dim:      var(--liquid-teal);
+  --accent-glow:     rgba(53, 221, 235, 0.14);
+  --accent-faint:    rgba(53, 221, 235, 0.06);
+
+  /* ── Text ────────────────────────────────────────────────────────────── */
+  --text:            #EAF5F7;   /* Primary */
+  --text-dim:        #A5BAC5;   /* Secondary (body on panels) */
+  --muted:           #A5BAC5;   /* aliased to Secondary: passes 4.5:1 on panels */
+  --text-faint:      #718794;   /* Muted: decoration only, never body text */
+
+  /* ── Lines ───────────────────────────────────────────────────────────── */
+  --line:            rgba(165, 186, 197, 0.12);
+  --line-bright:     rgba(165, 186, 197, 0.22);
+  --line-glass:      rgba(234, 245, 247, 0.10);
+  --line-highlight:  rgba(234, 245, 247, 0.22);
+
+  /* ── Status ──────────────────────────────────────────────────────────── */
+  --success:       #4ADE80;
+  --success-glow:  rgba(74, 222, 128, 0.12);
+  --warn:          #FFB020;
+  --warn-glow:     rgba(255, 176, 32, 0.12);
+  --danger:        #FF5252;
+  --danger-glow:   rgba(255, 82, 82, 0.13);
+  --info:          var(--text);
+  --blue:          var(--info);
+  --blue-glow:     rgba(234, 245, 247, 0.06);
+
+  /* ── Radius ──────────────────────────────────────────────────────────── */
+  --radius-xs:  6px;
+  --radius-sm:  10px;
+  --radius-md:  16px;
+  --radius-lg:  22px;
+  --radius-xl:  28px;
+  --radius-pill: 999px;
+  --radius:     var(--radius-md);
+
+  /* ── Elevation / shadow (layered) ────────────────────────────────────── */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 8px 24px -12px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-3: 0 24px 60px -20px rgba(0, 0, 0, 0.75), 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow:   var(--shadow-2);
+
+  /* ── Glass ───────────────────────────────────────────────────────────── */
+  --glass-blur:    blur(18px) saturate(140%);
+  --glass-fill:    linear-gradient(160deg, rgba(234, 245, 247, 0.07), rgba(234, 245, 247, 0.015) 45%, rgba(53, 221, 235, 0.025));
+  --glass-inner:   inset 0 1px 0 rgba(234, 245, 247, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+
+  /* ── Glow ────────────────────────────────────────────────────────────── */
+  --glow-cyan:     0 0 0 1px rgba(53, 221, 235, 0.35), 0 0 22px -4px rgba(53, 221, 235, 0.45);
+  --glow-cyan-soft: 0 0 28px -6px rgba(53, 221, 235, 0.35);
+  --glow-danger:   0 0 22px -6px rgba(255, 82, 82, 0.5);
+
+  /* ── Motion ──────────────────────────────────────────────────────────── */
+  --dur-fast:   150ms;
+  --dur-base:   220ms;
+  --dur-slow:   400ms;
+  --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ── Type ────────────────────────────────────────────────────────────── */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  font-family: var(--font-sans);
+}
