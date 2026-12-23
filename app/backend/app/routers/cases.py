@@ -9,6 +9,7 @@ from app.dependencies import get_current_user
 from app.models import User
 from app.schemas import FlagAccountRequest, CaseStatusRequest
 from app.services.case_status import transition_error
+from app.services.chain_provenance import MODEL_VERSION, ChainConfigError, record_risk_score
 from app.services.anthropic_client import generate_claude_narrative
 
 
@@ -53,6 +54,29 @@ def change_case_status(case_id: str, payload: CaseStatusRequest, user: User = De
         user.id,
     )
     return {"case": case.model_dump(), "previous_status": previous}
+
+
+@router.post("/cases/{case_id}/provenance")
+def record_case_provenance(case_id: str, user: User = Depends(get_current_user)) -> dict:
+    """The backend AI signer records the case's risk score on-chain. Analysts never sign."""
+    case = next((item for item in store.cases if item.id == case_id and item.id in accessible_case_ids(user)), None)
+    if not case:
+        raise HTTPException(status_code=404, detail="Case not found")
+
+    try:
+        result = record_risk_score(case.id, case.title, case.risk_score, MODEL_VERSION)
+    except ChainConfigError as exc:
+        raise HTTPException(status_code=503, detail=str(exc))
+    except Exception as exc:  # RPC or contract failure
+        raise HTTPException(status_code=502, detail=f"Chain write failed: {exc}")
+
+    store.append_audit_event(
+        case_id,
+        "RISK_SCORE_RECORDED",
+        {"tx_hash": result["tx_hash"], "decision_id": result["decision_id"], "model": MODEL_VERSION},
+        user.id,
+    )
+    return result
 
 
 @router.get("/cases/{case_id}")

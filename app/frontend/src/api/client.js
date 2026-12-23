@@ -158,6 +158,13 @@ export const api = {
     return request("/api/flow/status", { headers: { Authorization: `Bearer ${token}` } });
   },
 
+  recordProvenance(caseId, token) {
+    return request(`/api/cases/${caseId}/provenance`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  },
+
   setCaseStatus(caseId, status, token) {
     return request(`/api/cases/${caseId}/status`, {
       method: "POST",
