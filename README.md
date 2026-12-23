@@ -172,18 +172,19 @@ Never commit `.env`.
 
 The frontend and backend deploy together from `app/` (see `app/vercel.json`). In the Vercel project settings, set Root Directory to `app` and `XEPA_SESSION_SECRET` to a long random value. With the GitHub repo connected, each push to `main` deploys automatically. To deploy by hand, run `vercel deploy --prod` from the repository root.
 
-## Limitations
+## Status and roadmap
 
-- **Demo data:** the seed data and test accounts are synthetic.
-- **Where the demo runs:** the contracts are live on Sepolia. The video demo was recorded on a local Hardhat chain with test wallets.
-- **Scoring:** risk scores come from fixed rules, not a trained model. The model name stored on Sepolia still reads "LightGBM stack". That label was a mistake, and the contract doesn't allow a registered model to be renamed.
-- **Scheme claims:** the checker proves that a claim code matches a rule version and a set of details. It doesn't decide eligibility.
-- **Scam lookup:** it finds only messages with exactly the same text.
-- **Trust in off-chain systems:** the chain proves who signed a score and what was committed. It does not prove that the model's output is correct.
-- **Governance:** governance is a single account, both locally and on Sepolia. Production should use a multisig.
-- **Stakes:** banks can't withdraw stake yet.
-- **Bank keys:** the design calls for bank-controlled KMS or HSM signing. This repo does not implement that integration.
-- **Persistence:** the backend stores data in memory and resets on restart.
+**Working today:** four contracts live on Sepolia, a hosted web app, two-bank confirmation, appeals with penalties, tamper detection, signed risk scores and public claim checks.
+
+**About the demo:** it uses synthetic data and a transparent, rule-based risk score (the "LightGBM stack" label stored on Sepolia is a naming error). The video was recorded on a local test chain.
+
+**Next, before a bank pilot:**
+
+- Multisig governance and stake withdrawals
+- Bank-managed signing keys (KMS or HSM)
+- Permanent database storage
+- A trained scoring model
+- Scam lookup that also catches reworded messages
 
 ## Tests
 
